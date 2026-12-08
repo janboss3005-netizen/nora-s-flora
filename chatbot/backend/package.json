@@ -2,7 +2,7 @@
   "name": "noras-flora-chatbot-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Lokale Ollama-backend voor Nora's Flora",
+  "description": "Lokale Cloudflare Workers AI-backend voor Nora's Flora",
   "scripts": {
     "start": "node server.js"
   },
