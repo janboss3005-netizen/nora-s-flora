@@ -116,7 +116,23 @@
         </div>
     </footer>
 
+    <button id="chatbot-open-btn" class="chatbot-open-btn" type="button" aria-controls="chatbot">
+        Chat met Nora
+    </button>
+    <section id="chatbot" class="chatbot" aria-label="Chat met Nora" hidden>
+        <header class="chatbot-header">
+            <h2>Chat met Nora</h2>
+            <button id="close-btn" class="chatbot-close-btn" type="button" aria-label="Chat sluiten">×</button>
+        </header>
+        <ul id="chatbox" class="chatbox" aria-live="polite" aria-relevant="additions text"></ul>
+        <div class="chatbot-input">
+            <label class="visually-hidden" for="user-input">Je bericht</label>
+            <textarea id="user-input" rows="2" placeholder="Typ je bericht..." required></textarea>
+            <button id="send-btn" type="button">Verstuur</button>
+        </div>
+    </section>
 
+    <script src="chatbot.js" defer></script>
 </body>
 
 
