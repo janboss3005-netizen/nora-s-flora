@@ -35,7 +35,7 @@ body {
 .bloem {
     width: 265px;
     display: inline-block;
-    margin: 130px;
+    margin: 0;
 }
 
 .bloem-container {
@@ -52,7 +52,7 @@ body {
 .cactus {
     width: 265px;
     display: inline-block;
-    margin: 130px 20px;
+    margin: 0;
     vertical-align: top;
 }
 
@@ -64,11 +64,43 @@ body {
 }
 
 .blauwe{
+    width: 265px;
+    margin-top: 20px;
+}
 
+.blauwe img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    object-fit: cover;
+}
 
+.paars {
+    width: 265px;
+    margin-top: 20px;
+}
 
+.paars img {
+    display: block;
+    width: 100%;
+    height: 180px;
+    border-radius: 8px;
+    object-fit: cover;
+}
 
-    
+.Mauree {
+    width: 265px;
+    display: inline-block;
+    margin: 0;
+    vertical-align: top;
+}
+
+.Mauree img {
+    width: 100%;
+    height: 180px;
+    border-radius: 8px 8px 0 0;
+    display: block;
 }
 
 
@@ -87,18 +119,7 @@ body {
 
 
 
-
-
-
-
-
-
-
-
-
-
 }
-
 
 
 
