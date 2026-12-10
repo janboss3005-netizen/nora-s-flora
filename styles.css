@@ -9,100 +9,40 @@ body {
   background-color: #e0f3e5;
 }
 .inhoud {
-    background-color: beige;
-    width: 100%;
-    height: 800px;
-    padding: 20px;
-    box-sizing: border-box;
-    margin-bottom: 10px;
-
-    
-.bloem {
-    width: 205px;
-    display: inline-block;
-    margin: 10px;
-    vertical-align: top;
-}
-
-.bloem img {
-    width: 100%;
-    height: 180px;
-    border-radius: 8px 8px 0 0;
-    display: block;
-}
-
-
-.bloem {
-    width: 265px;
-    display: inline-block;
-    margin: 0;
-}
-
-.bloem-container {
-    margin-left: 80px;
+    padding: 26px 24px 24px;
+    background: var(--flora-cream);
 }
 
 .bloemen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 42px;
+    width: min(100%, 940px);
+    margin: 0 auto;
+}
+
+.vakje {
     display: flex;
-    justify-content: space-evenly;
-    align-items: flex-start;
-    gap: 20px;
+    min-width: 0;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--flora-light-green);
+    color: #000;
+    text-align: center;
 }
 
-.cactus {
-    width: 265px;
-    display: inline-block;
-    margin: 0;
-    vertical-align: top;
-}
-
-.cactus img {
-    width: 100%;
-    height: 180px;
-    border-radius: 8px 8px 0 0;
-    display: block;
-}
-
-.blauwe{
-    width: 265px;
-    margin-top: 20px;
-}
-
-.blauwe img {
+.vakje img {
     display: block;
     width: 100%;
-    height: 180px;
-    border-radius: 8px;
+    height: 190px;
     object-fit: cover;
 }
 
-.paars {
-    width: 265px;
-    margin-top: 20px;
-}
-
-.paars img {
-    display: block;
-    width: 100%;
-    height: 180px;
-    border-radius: 8px;
-    object-fit: cover;
-}
-
-.Mauree {
-    width: 265px;
-    display: inline-block;
-    margin: 0;
-    vertical-align: top;
-}
-
-.Mauree img {
-    width: 100%;
-    height: 180px;
-    border-radius: 8px 8px 0 0;
-    display: block;
-}
-
+.vakje .tekst {
+    padding: 5px 8px;
+    font-size: 17px;
+    line-height: 1.25;
 }
 
 /* Kleurenpalet dat overal op de website wordt gebruikt. */
@@ -171,6 +111,17 @@ body {
     object-fit: contain;
 }
 
+/* Compacte header op de homepagina, zoals in de referentie. */
+.home-page .logo-link {
+    height: 80px;
+    padding: 6px;
+}
+
+.home-page .logo-link img {
+    width: 150px;
+    max-height: 68px;
+}
+
 /* Vormt de navigatiebalk onder het logo. */
 .site-header .navigatie {
     display: flex;
@@ -180,6 +131,10 @@ body {
     background: var(--flora-dark-green);
 }
 
+.home-page .site-header .navigatie {
+    min-height: 34px;
+}
+
 /* Styling voor de links in de navigatiebalk. */
 .site-header .navigatie a {
     padding: 2px 14px;
@@ -187,6 +142,11 @@ body {
     font-size: 20px;
     line-height: 1.4;
     text-decoration: none;
+}
+
+.home-page .site-header .navigatie a {
+    padding: 0 12px;
+    font-size: 18px;
 }
 
 /* Zorgt voor dezelfde kleur bij de scheidingstekens in de navigatie. */
@@ -466,14 +426,14 @@ body {
 /* Container voor de hoofdafbeelding op de homepagina. */
 .paginafoto {
     position: relative;
-    min-height: 410px;
+    min-height: clamp(320px, 40vw, 532px);
 }
 
 /* Toont de hoofdafbeelding in een vaste hoogte zonder vervorming. */
 .paginafoto .bloemenfoto {
     display: block;
     width: 100%;
-    height: 410px;
+    height: clamp(320px, 40vw, 532px);
     object-fit: cover;
 }
 
@@ -484,6 +444,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: 20px;
     color: var(--flora-white);
     text-align: center;
 }
@@ -503,12 +464,79 @@ body {
 /* Tekst onder de hoofdafbeelding zonder achtergrondbalk. */
 .titel {
     margin: 0;
-    padding: 12px 20px;
+    padding: 18px 20px;
     background: var(--flora-dark-green);
     color: var(--flora-white);
     text-align: center;
-    font-size: clamp(22px, 2.2vw, 34px);
+    font-size: clamp(22px, 2.55vw, 34px);
     font-weight: 400;
+}
+
+/* Welkomstblok onder de aanbiedingen. */
+.welkom-sectie {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: center;
+    gap: 40px;
+    min-height: 490px;
+    padding: 24px max(24px, calc((100% - 940px) / 2)) 86px;
+    background: var(--flora-green);
+    color: var(--flora-white);
+    text-align: center;
+}
+
+.welkom-tekst h2 {
+    margin: 0 0 24px;
+    font-size: clamp(28px, 2.6vw, 36px);
+    font-weight: 400;
+}
+
+.welkom-tekst p {
+    margin: 0 0 16px;
+    font-size: clamp(17px, 1.55vw, 20px);
+    line-height: 1.5;
+}
+
+.welkom-sectie > img {
+    display: block;
+    width: 300px;
+    height: 380px;
+    border-radius: 28px;
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .bloemen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .welkom-sectie {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        min-height: 0;
+        padding: 36px 7%;
+    }
+
+    .welkom-sectie > img {
+        width: min(100%, 300px);
+        justify-self: center;
+    }
+}
+
+@media (max-width: 420px) {
+    .inhoud {
+        padding: 22px 16px;
+    }
+
+    .bloemen {
+        grid-template-columns: 1fr;
+        width: min(100%, 285px);
+    }
+
+    .vakje img {
+        height: 190px;
+    }
 }
 
 /* Fotogalerij met dezelfde indeling als het assortiment-voorbeeld. */
