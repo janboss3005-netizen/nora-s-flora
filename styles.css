@@ -511,83 +511,140 @@ body {
     font-weight: 400;
 }
 
+.vakje {
+    background-color: var(--flora-light-green);
+    color: #000;
+}
+
 /* Fotogalerij met dezelfde indeling als het assortiment-voorbeeld. */
 .assortiment-main {
-    padding: 36px 24px 48px;
+    padding: 48px 24px 36px;
     background: var(--flora-cream);
     color: #111;
     text-align: center;
 }
 
-.assortiment-main h1 {
-    margin: 0 0 12px;
-    font-size: clamp(32px, 3vw, 46px);
-    font-weight: 400;
-}
-
-.assortiment-main > p {
-    margin: 0 0 32px;
-    font-size: 18px;
-}
-
-.assortiment-tekst {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 32px;
-    width: min(100%, 900px);
-    margin: 0 auto 36px;
-    padding: 0;
-    list-style: none;
-    text-align: left;
-    font-size: 18px;
-}
-
 .assortiment-fotos {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: clamp(150px, 17vw, 260px);
-    gap: clamp(14px, 2.4vw, 46px);
-    width: min(100%, 1360px);
+    column-gap: clamp(14px, 2.4vw, 46px);
+    row-gap: 36px;
+    width: min(100%, 1354px);
     margin: 0 auto;
 }
 
-.assortiment-fotos img {
+.assortiment-kaart {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--flora-light-green);
+    color: #000;
+    text-align: center;
+}
+
+.assortiment-kaart img {
     display: block;
     width: 100%;
-    height: 100%;
-    border-radius: 12px;
+    height: clamp(150px, 17vw, 260px);
     object-fit: cover;
 }
 
-.assortiment-fotos .assortiment-foto-groot {
-    grid-column: span 2;
-    grid-row: span 2;
+.assortiment-kaart figcaption {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 74px;
+    padding: 7px 8px;
+    color: #000;
+    font-size: clamp(16px, 1.25vw, 24px);
+    line-height: 1.25;
 }
 
-@media (max-width: 700px) {
-    .assortiment-tekst {
-        grid-template-columns: 1fr;
-    }
+.assortiment-kaart strong {
+    font-weight: 400;
+}
 
+.assortiment-kaart--groot {
+    grid-column: 1 / span 2;
+    grid-row: 2 / span 2;
+}
+
+.assortiment-kaart--groot img {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+.assortiment-kaart--groot figcaption {
+    min-height: 155px;
+}
+
+.assortiment-kaart:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.assortiment-kaart:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.assortiment-kaart:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.assortiment-kaart:nth-child(4) {
+    grid-column: 4;
+    grid-row: 1;
+}
+
+.assortiment-kaart:nth-child(6) {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.assortiment-kaart:nth-child(7) {
+    grid-column: 4;
+    grid-row: 2;
+}
+
+.assortiment-kaart:nth-child(8) {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+.assortiment-kaart:nth-child(9) {
+    grid-column: 4;
+    grid-row: 3;
+}
+
+@media (max-width: 900px) {
     .assortiment-fotos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: 190px;
     }
 
-    .assortiment-fotos .assortiment-foto-groot {
-        grid-column: span 2;
-        grid-row: span 1;
+    .assortiment-kaart:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .assortiment-kaart--groot img {
+        flex: none;
+        height: clamp(150px, 30vw, 260px);
+    }
+
+    .assortiment-kaart--groot figcaption {
+        min-height: 74px;
     }
 }
 
 @media (max-width: 420px) {
     .assortiment-fotos {
         grid-template-columns: 1fr;
-        grid-auto-rows: 240px;
-    }
-
-    .assortiment-fotos .assortiment-foto-groot {
-        grid-column: span 1;
     }
 }
 
