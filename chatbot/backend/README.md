@@ -2,7 +2,7 @@
 
 De backend serveert de Nora's Flora-pagina en stuurt chatberichten door naar Cloudflare Workers AI.
 De chatbot beantwoordt alleen vragen over deze website en bloemen/planten; andere vragen worden vriendelijk afgewezen.
-De zichtbare tekst van Home, Assortiment en Contact wordt bij elk antwoord als broncontext ingelezen.
+De zichtbare tekst van alle HTML-pagina's in de websitehoofdmap wordt bij elk antwoord als broncontext ingelezen.
 Bij chatverzoeken worden de vraag en websitecontext naar Cloudflare Workers AI verzonden.
 
 1. Zorg dat Node.js 18 of nieuwer is geïnstalleerd.
